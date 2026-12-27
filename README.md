@@ -24,19 +24,24 @@ Các script đã chạy được trên Linux với Python 3.13, chưa thử trê
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `mo-hinh/xem_mua.py` | In mưa dự báo GFS mới nhất theo từng khung 6 giờ |
-| `mo-hinh/du_doan.py` | Dự đoán nguy cơ ngập Đông Ngạc từ mưa dự báo GFS |
-| `mo-hinh/huan_luyen.py` | So mưa ERA5 với mưa vệ tinh IMERG, dùng nhãn cũ (*) |
-| `mo-hinh/huan_luyen_nhan_da_ra.py` | Huấn luyện lại với nhãn đã rà (*) |
-| `mo-hinh/du_bao_truoc.py` | Thử dự báo trước, chỉ dùng số liệu có trước khi ngập (*) |
-| `mo-hinh/thu_diem_ngap.py` | Thử mô hình cho từng điểm ngập toàn Hà Nội (không đạt) |
-| `mo-hinh/nhan_dong_ngac_da_ra.csv` | Nhãn ngập Đông Ngạc: nhãn cũ, nhãn mới, lý do, link bài báo |
-| `mo-hinh/tran_mua_ha_noi.csv` | 50 trận mưa ở Hà Nội 2018-2026, điểm ngập và nguồn |
-| `mo-hinh/nhan_diem_x_tran.csv` | Bảng 44 điểm ngập x 50 trận, kèm lượng mưa |
-| `mo-hinh/mua_imerg_ha_noi.csv` | Mưa vệ tinh theo ngày, 1/2018 đến 12/2026 |
-| `mo-hinh/mua_du_bao_gfs.csv` | Mưa dự báo tối hôm trước, các tháng mùa mưa 4/2021 đến 10/2026 |
-| `tai-du-lieu/` | Hai script tải thêm mưa IMERG và GFS |
-| `xuan-dinh/` | 14 trận mưa ở Xuân Đỉnh theo báo chí, và mẫu ghi nhận ngập tại chỗ |
+| `mo-hinh/` | Thư mục chứa script mô hình/dự đoán và bộ dữ liệu CSV đã xử lý (*Modeling/inference scripts and processed CSV datasets*) |
+| `mo-hinh/xem_mua.py` | In mưa dự báo GFS mới nhất theo từng khung 6 giờ (*Print latest 6-hour GFS rainfall forecast*) |
+| `mo-hinh/du_doan.py` | Dự đoán nguy cơ ngập Đông Ngạc từ mưa dự báo GFS (*Predict Dong Ngac flood risk from GFS forecast*) |
+| `mo-hinh/huan_luyen.py` | So mưa ERA5 với mưa vệ tinh IMERG, dùng nhãn cũ (*) (*Compare ERA5 vs. IMERG with original labels*) |
+| `mo-hinh/huan_luyen_nhan_da_ra.py` | Huấn luyện lại với nhãn đã rà (*) (*Retrain models with audited labels*) |
+| `mo-hinh/du_bao_truoc.py` | Thử dự báo trước, chỉ dùng số liệu có trước khi ngập (*) (*Day-ahead / early forecast experiment*) |
+| `mo-hinh/thu_diem_ngap.py` | Thử mô hình cho từng điểm ngập toàn Hà Nội (không đạt) (*Per-location Hanoi flood modeling, negative result*) |
+| `mo-hinh/nhan_dong_ngac_da_ra.csv` | Nhãn ngập Đông Ngạc: nhãn cũ, nhãn mới, lý do, link bài báo (*Audited Dong Ngac flood labels & news links*) |
+| `mo-hinh/tran_mua_ha_noi.csv` | 50 trận mưa ở Hà Nội 2018-2026, điểm ngập và nguồn (*50 Hanoi rain events 2018–2026, flooded sites & sources*) |
+| `mo-hinh/nhan_diem_x_tran.csv` | Bảng 44 điểm ngập x 50 trận, kèm lượng mưa (*44 flood sites × 50 events matrix with rainfall*) |
+| `mo-hinh/mua_imerg_ha_noi.csv` | Mưa vệ tinh theo ngày, 1/2018 đến 12/2026 (*Daily NASA IMERG satellite rainfall, 2018–2026*) |
+| `mo-hinh/mua_du_bao_gfs.csv` | Mưa dự báo tối hôm trước, các tháng mùa mưa 4/2021 đến 10/2026 (*Prior-evening GFS forecast rainfall, 2021–2026*) |
+| `tai-du-lieu/` | Hai script tải thêm mưa IMERG (`tai_mua_imerg.py`) và GFS (`tai_mua_gfs.py`) (*NASA IMERG & NOAA GFS data download scripts*) |
+| `xuan-dinh/` | 14 trận mưa ở Xuân Đỉnh theo báo chí (`tran-mua-ngap-xuan-dinh-tu-bao-chi.xlsx`) và mẫu ghi nhận ngập tại chỗ (`mau-thu-thap-ngap-xuan-dinh.xlsx`) (*Xuan Dinh news records & field logging template*) |
+| `README.md` | Tài liệu tổng quan, hướng dẫn chạy thử và kết quả (*Overview, usage & results*) |
+| `requirements.txt` | Các thư viện Python cần cài: `pandas`, `numpy`, `scikit-learn`, `requests`, `eccodes`, `numcodecs` (*Python dependencies*) |
+| `.gitignore` | Bỏ qua cache Python, `.venv/`, file tải thêm `*_moi.csv` và `NCKH_datasets/` (*Git ignore rules*) |
+| `LICENSE` | Giấy phép mã nguồn mở MIT (*MIT License*) |
 
 (*) Cần thêm bộ dữ liệu `NCKH_datasets`, không có trong repo này:
 
