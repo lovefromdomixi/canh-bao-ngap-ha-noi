@@ -15,11 +15,11 @@ u = d[(d.completeness != "partial") & d.label.notna()].copy()
 u["label"] = u.label.astype(int)
 print(f"{u.storm.nunique()} tran dung duoc, {len(u)} nhan, {u.label.sum()} nhan ngap")
 
-era5 = ["era5_1h", "era5_3h", "era5_24h", "era5_prev3d"]
+ifs = ["ifs_1h", "ifs_3h", "ifs_24h", "ifs_prev3d"]
 imerg = ["imerg_day_max", "imerg_2day_max", "imerg_prev3d"]
-u[era5 + imerg] = np.log1p(u[era5 + imerg].clip(lower=0))
-arms = {"chi tan suat ngap cua diem": ["freq"], "mua ERA5": era5, "mua IMERG": imerg,
-        "ERA5 + tan suat": era5 + ["freq"], "IMERG + tan suat": imerg + ["freq"]}
+u[ifs + imerg] = np.log1p(u[ifs + imerg].clip(lower=0))
+arms = {"chi tan suat ngap cua diem": ["freq"], "mua IFS": ifs, "mua IMERG": imerg,
+        "IFS + tan suat": ifs + ["freq"], "IMERG + tan suat": imerg + ["freq"]}
 
 def freq(tr, x):
     """Ti le tran ma diem do tung ngap trong tap hoc, keo ve trung binh khi it so lieu."""

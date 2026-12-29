@@ -20,10 +20,13 @@ def ban_moi_nhat():
 
 def mua(ban, gio):
     r = requests.get(link(ban, gio) + ".idx", timeout=60)
+    if r.status_code == 404:
+        return None
     r.raise_for_status()
     dong = r.text.splitlines()
     i = next(i for i, s in enumerate(dong) if f":APCP:surface:{gio-6}-{gio} hour acc" in s)
-    dau, cuoi = dong[i].split(":")[1], int(dong[i + 1].split(":")[1]) - 1
+    dau = dong[i].split(":")[1]
+    cuoi = int(dong[i + 1].split(":")[1]) - 1 if i + 1 < len(dong) else ""
     r = requests.get(link(ban, gio), headers={"Range": f"bytes={dau}-{cuoi}"}, timeout=120)
     r.raise_for_status()
     g = eccodes.codes_new_from_message(r.content)
@@ -31,14 +34,22 @@ def mua(ban, gio):
     eccodes.codes_release(g)
     return v.mean(), v.max()
 
-ban = ban_moi_nhat()
-nay = datetime.now(VN)
-het = (nay + timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
-print(f"Ban GFS phat hanh {ban.astimezone(VN):%Hh %d/%m/%Y} (gio VN)")
-for gio in range(6, 61, 6):
-    b = (ban + timedelta(hours=gio)).astimezone(VN)
-    a = b - timedelta(hours=6)
-    if b <= nay or a >= het:
-        continue
-    tb, lon = mua(ban, gio)
-    print(f"{a:%d/%m %Hh} -> {b:%d/%m %Hh}: trung binh {tb:5.1f} mm, noi nhieu nhat {lon:5.1f} mm")
+def chay():
+    ban = ban_moi_nhat()
+    nay = datetime.now(VN)
+    het = (nay + timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
+    print(f"Ban GFS phat hanh {ban.astimezone(VN):%Hh %d/%m/%Y} (gio VN)")
+    for gio in range(6, 61, 6):
+        b = (ban + timedelta(hours=gio)).astimezone(VN)
+        a = b - timedelta(hours=6)
+        if b <= nay or a >= het:
+            continue
+        kq = mua(ban, gio)
+        if kq is None:
+            print(f"{a:%d/%m %Hh} -> {b:%d/%m %Hh}: chua co du lieu tren kho NOAA (404)")
+            continue
+        tb, lon = kq
+        print(f"{a:%d/%m %Hh} -> {b:%d/%m %Hh}: trung binh {tb:5.1f} mm, noi nhieu nhat {lon:5.1f} mm")
+
+if __name__ == "__main__":
+    chay()
